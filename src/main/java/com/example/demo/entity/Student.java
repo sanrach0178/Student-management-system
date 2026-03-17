@@ -21,11 +21,20 @@ public class Student {
     @NotBlank
     private String name;
 
+    private String username;
+
     public Student() {
     }
     
-    public Student(String name) {
+    public Student(String name, List<Course> courses) {
         this.name = name;
+        this.courses = courses;
+    }
+
+    public Student(String name, String username, List<Course> courses) {
+        this.name = name;
+        this.username = username;
+        this.courses = courses;
     }
 
     public Long getId() {
@@ -40,6 +49,14 @@ public class Student {
         this.name = name;
     }
 
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
     @ManyToMany
     @JoinTable(
         name="student_courses",
@@ -49,5 +66,9 @@ public class Student {
     private List<Course> courses;
     public List<Course> getCourses() {
         return courses;
+    }
+
+    public void setCourses(List<Course> courses) {
+        this.courses = courses;
     }
 }
