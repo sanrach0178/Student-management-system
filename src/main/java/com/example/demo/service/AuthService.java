@@ -1,11 +1,12 @@
 package com.example.demo.service;
 
+import java.util.List;
+
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.crypto.password.PasswordEncoder;
-
-import com.example.demo.dto.LoginResponse;
 import org.springframework.stereotype.Service;
 
+import com.example.demo.dto.LoginResponse; 
 import com.example.demo.entity.Student;
 import com.example.demo.entity.User;
 import com.example.demo.repository.StudentRepository;
@@ -31,8 +32,7 @@ public class AuthService {
         User saved= new User(username, encodedPassword, "ROLE_STUDENT");
         userRepository.save(saved);
 
-        // Auto-create a Student profile linked to this user
-        Student student = new Student(username, username, java.util.List.of());
+        Student student = new Student(username, username, List.of());
         studentRepository.save(student);
     }
 

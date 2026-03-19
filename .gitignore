@@ -34,3 +34,7 @@ build/
 
 ### Logs ###
 *.log
+
+### Secrets ###
+.env
+*.env

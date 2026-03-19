@@ -3,6 +3,7 @@ package com.example.demo.dto;
 import java.util.List;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 public class StudentRequest {
     
@@ -16,7 +17,8 @@ public class StudentRequest {
     public void setName(String name) {
         this.name = name;
     }
-    @jakarta.validation.constraints.Size(max = 5, message = "A student can enroll in a maximum of 5 courses")
+    
+    @Size(max = 5, message = "A student can enroll in a maximum of 5 courses")
     private List<CourseRequest> courses;
 
     public List<CourseRequest> getCourses() {
